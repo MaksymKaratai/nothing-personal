@@ -1,0 +1,14 @@
+# Ten full days, including transitive registry dependencies.
+minimumReleaseAge: 14400
+minimumReleaseAgeStrict: true
+minimumReleaseAgeIgnoreMissingTime: false
+trustPolicy: no-downgrade
+trustLockfile: false
+blockExoticSubdeps: true
+verifyStoreIntegrity: true
+strictDepBuilds: true
+allowBuilds: {}
+saveExact: true
+engineStrict: true
+registries:
+  default: https://registry.npmjs.org/
