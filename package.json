@@ -9,6 +9,30 @@
   },
   "scripts": {
     "verify:design": "python3 docs/implementation/check.py docs/implementation/inputs/Nothing-Personal-design-pack.zip",
-    "verify:deps": "pnpm install --frozen-lockfile --ignore-scripts && node scripts/verify-signatures.mjs"
-  }
+    "verify:deps": "pnpm install --frozen-lockfile --ignore-scripts && node scripts/verify-signatures.mjs",
+    "dev": "vite",
+    "lint": "biome lint . && node scripts/check-boundaries.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run && node --test scripts/signature-policy.spec.mjs",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "test:e2e": "playwright test",
+    "build": "node scripts/check-content.ts && vite build"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "fake-indexeddb": "6.2.9",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  },
+  "type": "module"
 }

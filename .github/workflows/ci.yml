@@ -1,0 +1,31 @@
+name: Verify foundation
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+      - run: pnpm run verify:deps
+      - run: pnpm run verify:design
+      - run: pnpm run lint
+      - run: pnpm run typecheck
+      - run: pnpm test
+      - run: pnpm run test:integration
+      - run: pnpm run build
+      - run: pnpm exec playwright install --with-deps chromium webkit
+      - run: pnpm run test:e2e

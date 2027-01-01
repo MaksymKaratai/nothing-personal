@@ -1,0 +1,206 @@
+[
+  {
+    "id": "CITY-01",
+    "deck": "city",
+    "title": "Library Grant",
+    "text": "Receive 45 credits from the city.",
+    "effect": {
+      "op": "receive",
+      "amount": 45
+    }
+  },
+  {
+    "id": "CITY-02",
+    "deck": "city",
+    "title": "Street Repairs",
+    "text": "Pay 35 credits for local works.",
+    "effect": {
+      "op": "pay_bank",
+      "amount": 35
+    }
+  },
+  {
+    "id": "CITY-03",
+    "deck": "city",
+    "title": "Cultural Weekend",
+    "text": "Receive 20 credits for each active business you own.",
+    "effect": {
+      "op": "receive_per_active_business",
+      "amount": 20
+    }
+  },
+  {
+    "id": "CITY-04",
+    "deck": "city",
+    "title": "Clean Energy Rebate",
+    "text": "Receive 40 credits if you own an active service; otherwise receive 15.",
+    "effect": {
+      "op": "service_rebate",
+      "with": 40,
+      "without": 15
+    }
+  },
+  {
+    "id": "CITY-05",
+    "deck": "city",
+    "title": "Road Closure",
+    "text": "Move backward 2 spaces and resolve the destination.",
+    "effect": {
+      "op": "move_relative",
+      "steps": -2
+    }
+  },
+  {
+    "id": "CITY-06",
+    "deck": "city",
+    "title": "Community Market",
+    "text": "Receive 30 credits.",
+    "effect": {
+      "op": "receive",
+      "amount": 30
+    }
+  },
+  {
+    "id": "CITY-07",
+    "deck": "city",
+    "title": "Permit Renewal",
+    "text": "Pay 12 credits per upgrade stage across your businesses.",
+    "effect": {
+      "op": "pay_per_stage",
+      "amount": 12
+    }
+  },
+  {
+    "id": "CITY-08",
+    "deck": "city",
+    "title": "Public Transit Day",
+    "text": "Advance to the next transit stop and resolve it.",
+    "effect": {
+      "op": "move_next_type",
+      "type": "transit"
+    }
+  },
+  {
+    "id": "CITY-09",
+    "deck": "city",
+    "title": "Public Art Fund",
+    "text": "Pay 25 credits.",
+    "effect": {
+      "op": "pay_bank",
+      "amount": 25
+    }
+  },
+  {
+    "id": "CITY-10",
+    "deck": "city",
+    "title": "Civic Appointment",
+    "text": "Move directly to Civic Office and resolve it; no hub award.",
+    "effect": {
+      "op": "move_direct",
+      "index": 10,
+      "awardHub": false
+    }
+  },
+  {
+    "id": "MARKET-01",
+    "deck": "market",
+    "title": "Strong Quarter",
+    "text": "Receive 70 credits.",
+    "effect": {
+      "op": "receive",
+      "amount": 70
+    }
+  },
+  {
+    "id": "MARKET-02",
+    "deck": "market",
+    "title": "Supplier Delay",
+    "text": "Pay 45 credits.",
+    "effect": {
+      "op": "pay_bank",
+      "amount": 45
+    }
+  },
+  {
+    "id": "MARKET-03",
+    "deck": "market",
+    "title": "New Customers",
+    "text": "Receive 15 credits per active business you own.",
+    "effect": {
+      "op": "receive_per_active_business",
+      "amount": 15
+    }
+  },
+  {
+    "id": "MARKET-04",
+    "deck": "market",
+    "title": "Equipment Overhaul",
+    "text": "Pay 18 credits per upgrade stage you own.",
+    "effect": {
+      "op": "pay_per_stage",
+      "amount": 18
+    }
+  },
+  {
+    "id": "MARKET-05",
+    "deck": "market",
+    "title": "Exchange Bonus",
+    "text": "Receive 35 credits.",
+    "effect": {
+      "op": "receive",
+      "amount": 35
+    }
+  },
+  {
+    "id": "MARKET-06",
+    "deck": "market",
+    "title": "Courier Route",
+    "text": "Advance four spaces and resolve the destination.",
+    "effect": {
+      "op": "move_relative",
+      "steps": 4
+    }
+  },
+  {
+    "id": "MARKET-07",
+    "deck": "market",
+    "title": "Contract Dispute",
+    "text": "Pay 55 credits.",
+    "effect": {
+      "op": "pay_bank",
+      "amount": 55
+    }
+  },
+  {
+    "id": "MARKET-08",
+    "deck": "market",
+    "title": "Investor Meeting",
+    "text": "Advance to Central Hub and collect the 150-credit circuit award exactly once.",
+    "effect": {
+      "op": "advance_hub",
+      "award": 150
+    }
+  },
+  {
+    "id": "MARKET-09",
+    "deck": "market",
+    "title": "Transit Partnership",
+    "text": "Receive 25 credits per active transit permit you own.",
+    "effect": {
+      "op": "receive_per_active_transit",
+      "amount": 25
+    }
+  },
+  {
+    "id": "MARKET-10",
+    "deck": "market",
+    "title": "Short-Term Support",
+    "text": "Receive 25 credits if you have fewer than 3 active businesses; otherwise receive 10.",
+    "effect": {
+      "op": "business_support",
+      "threshold": 3,
+      "below": 25,
+      "otherwise": 10
+    }
+  }
+]

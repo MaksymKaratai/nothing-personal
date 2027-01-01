@@ -1,0 +1,45 @@
+{
+  "title": "Nothing Personal",
+  "version": "0.3",
+  "currency": "credits",
+  "minPlayers": 2,
+  "maxPlayers": 6,
+  "startingCash": 1050,
+  "hubAward": 150,
+  "roundLimit": 18,
+  "auctionStart": 10,
+  "auctionIncrement": 5,
+  "auctionSeconds": 20,
+  "creditRepayMultiplier": 1.2,
+  "upgradeMax": 3,
+  "upgradeResaleFraction": 0.5,
+  "transitRent": [
+    22,
+    48,
+    82
+  ],
+  "serviceRentMultiplier": [
+    3,
+    7
+  ],
+  "districtRentMultiplier": 1.25,
+  "inspectionFee": 45,
+  "stageNames": [
+    "Base",
+    "Renovated",
+    "Expanded",
+    "Flagship"
+  ],
+  "tiles": 30,
+  "tagline": "Buy the city. Bankrupt your friends.",
+  "mapId": "metro-market",
+  "mapName": "Metro Market",
+  "movement": {
+    "count": 1,
+    "sides": 20
+  },
+  "purchaseSeconds": 60,
+  "hostGraceSeconds": 120,
+  "activeSeatGraceSeconds": 180,
+  "retentionHours": 72
+}

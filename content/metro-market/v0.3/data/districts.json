@@ -1,0 +1,61 @@
+[
+  {
+    "id": "canal",
+    "name": "Canal District",
+    "color": "#348b9b",
+    "tiles": [
+      1,
+      3
+    ]
+  },
+  {
+    "id": "garden",
+    "name": "Garden District",
+    "color": "#55835a",
+    "tiles": [
+      5,
+      7,
+      9
+    ]
+  },
+  {
+    "id": "market",
+    "name": "Market District",
+    "color": "#b37b3c",
+    "tiles": [
+      11,
+      13,
+      15
+    ]
+  },
+  {
+    "id": "studio",
+    "name": "Studio District",
+    "color": "#9768ae",
+    "tiles": [
+      17,
+      18,
+      19
+    ]
+  },
+  {
+    "id": "harbor",
+    "name": "Harbor District",
+    "color": "#426db1",
+    "tiles": [
+      21,
+      23,
+      25
+    ]
+  },
+  {
+    "id": "summit",
+    "name": "Summit District",
+    "color": "#c15e68",
+    "tiles": [
+      27,
+      28,
+      29
+    ]
+  }
+]

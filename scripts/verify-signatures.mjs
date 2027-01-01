@@ -1,11 +1,7 @@
-// This bootstrap has one root importer. Extend this check if workspaces are added.
-import { readFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { checkCoverage } from './signature-policy.mjs'
 
-const manifest = JSON.parse(readFileSync('package.json', 'utf8'))
-const groups = ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies']
-if (groups.some(group => Object.keys(manifest[group] ?? {}).length > 0)) {
-  execFileSync(process.execPath, [process.env.npm_execpath, 'audit', 'signatures'], { stdio: 'inherit' })
-} else {
-  console.log('No declared dependencies yet. Signature audit skipped.')
-}
+const report = JSON.parse(execFileSync('pnpm', ['audit', 'signatures', '--json'], { encoding: 'utf8' }))
+checkCoverage(readFileSync('pnpm-lock.yaml', 'utf8'), report)
+console.log(`${report.verified}/${report.audited} verified registry signatures`)
