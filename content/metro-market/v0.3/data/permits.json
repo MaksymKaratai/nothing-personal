@@ -1,0 +1,331 @@
+[
+  {
+    "id": "P01",
+    "tile": 1,
+    "name": "Lockside Café",
+    "kind": "business",
+    "district": "canal",
+    "price": 80,
+    "baseRent": 10,
+    "upgradeCost": 65,
+    "stageRent": [
+      10,
+      20,
+      40,
+      70
+    ],
+    "creditValue": 40
+  },
+  {
+    "id": "P03",
+    "tile": 3,
+    "name": "Canal Bookshop",
+    "kind": "business",
+    "district": "canal",
+    "price": 95,
+    "baseRent": 11,
+    "upgradeCost": 65,
+    "stageRent": [
+      11,
+      22,
+      44,
+      77
+    ],
+    "creditValue": 47
+  },
+  {
+    "id": "P04",
+    "tile": 4,
+    "name": "East Tram",
+    "kind": "transit",
+    "price": 145,
+    "creditValue": 72
+  },
+  {
+    "id": "P05",
+    "tile": 5,
+    "name": "Orchard Nursery",
+    "kind": "business",
+    "district": "garden",
+    "price": 120,
+    "baseRent": 14,
+    "upgradeCost": 85,
+    "stageRent": [
+      14,
+      28,
+      56,
+      98
+    ],
+    "creditValue": 60
+  },
+  {
+    "id": "P07",
+    "tile": 7,
+    "name": "Fern Workshop",
+    "kind": "business",
+    "district": "garden",
+    "price": 135,
+    "baseRent": 16,
+    "upgradeCost": 85,
+    "stageRent": [
+      16,
+      32,
+      64,
+      112
+    ],
+    "creditValue": 67
+  },
+  {
+    "id": "P09",
+    "tile": 9,
+    "name": "Garden Bakery",
+    "kind": "business",
+    "district": "garden",
+    "price": 150,
+    "baseRent": 18,
+    "upgradeCost": 85,
+    "stageRent": [
+      18,
+      36,
+      72,
+      126
+    ],
+    "creditValue": 75
+  },
+  {
+    "id": "P11",
+    "tile": 11,
+    "name": "Spice Arcade",
+    "kind": "business",
+    "district": "market",
+    "price": 160,
+    "baseRent": 19,
+    "upgradeCost": 110,
+    "stageRent": [
+      19,
+      38,
+      76,
+      133
+    ],
+    "creditValue": 80
+  },
+  {
+    "id": "P12",
+    "tile": 12,
+    "name": "Solar Cooperative",
+    "kind": "service",
+    "price": 130,
+    "creditValue": 65
+  },
+  {
+    "id": "P13",
+    "tile": 13,
+    "name": "Copper Kitchen",
+    "kind": "business",
+    "district": "market",
+    "price": 175,
+    "baseRent": 21,
+    "upgradeCost": 110,
+    "stageRent": [
+      21,
+      42,
+      84,
+      147
+    ],
+    "creditValue": 87
+  },
+  {
+    "id": "P14",
+    "tile": 14,
+    "name": "River Ferry",
+    "kind": "transit",
+    "price": 145,
+    "creditValue": 72
+  },
+  {
+    "id": "P15",
+    "tile": 15,
+    "name": "Lantern Hall",
+    "kind": "business",
+    "district": "market",
+    "price": 190,
+    "baseRent": 23,
+    "upgradeCost": 110,
+    "stageRent": [
+      23,
+      46,
+      92,
+      161
+    ],
+    "creditValue": 95
+  },
+  {
+    "id": "P17",
+    "tile": 17,
+    "name": "Frame Studio",
+    "kind": "business",
+    "district": "studio",
+    "price": 200,
+    "baseRent": 24,
+    "upgradeCost": 140,
+    "stageRent": [
+      24,
+      48,
+      96,
+      168
+    ],
+    "creditValue": 100
+  },
+  {
+    "id": "P18",
+    "tile": 18,
+    "name": "Clay Foundry",
+    "kind": "business",
+    "district": "studio",
+    "price": 215,
+    "baseRent": 26,
+    "upgradeCost": 140,
+    "stageRent": [
+      26,
+      52,
+      104,
+      182
+    ],
+    "creditValue": 107
+  },
+  {
+    "id": "P19",
+    "tile": 19,
+    "name": "Sound Loft",
+    "kind": "business",
+    "district": "studio",
+    "price": 230,
+    "baseRent": 28,
+    "upgradeCost": 140,
+    "stageRent": [
+      28,
+      56,
+      112,
+      196
+    ],
+    "creditValue": 115
+  },
+  {
+    "id": "P21",
+    "tile": 21,
+    "name": "Slipway Market",
+    "kind": "business",
+    "district": "harbor",
+    "price": 240,
+    "baseRent": 29,
+    "upgradeCost": 165,
+    "stageRent": [
+      29,
+      58,
+      116,
+      203
+    ],
+    "creditValue": 120
+  },
+  {
+    "id": "P22",
+    "tile": 22,
+    "name": "West Cableway",
+    "kind": "transit",
+    "price": 145,
+    "creditValue": 72
+  },
+  {
+    "id": "P23",
+    "tile": 23,
+    "name": "Harbor Hotel",
+    "kind": "business",
+    "district": "harbor",
+    "price": 255,
+    "baseRent": 31,
+    "upgradeCost": 165,
+    "stageRent": [
+      31,
+      62,
+      124,
+      217
+    ],
+    "creditValue": 127
+  },
+  {
+    "id": "P25",
+    "tile": 25,
+    "name": "Beacon Gallery",
+    "kind": "business",
+    "district": "harbor",
+    "price": 270,
+    "baseRent": 32,
+    "upgradeCost": 165,
+    "stageRent": [
+      32,
+      64,
+      128,
+      224
+    ],
+    "creditValue": 135
+  },
+  {
+    "id": "P26",
+    "tile": 26,
+    "name": "Water Network",
+    "kind": "service",
+    "price": 130,
+    "creditValue": 65
+  },
+  {
+    "id": "P27",
+    "tile": 27,
+    "name": "Skyline Lab",
+    "kind": "business",
+    "district": "summit",
+    "price": 280,
+    "baseRent": 34,
+    "upgradeCost": 200,
+    "stageRent": [
+      34,
+      68,
+      136,
+      238
+    ],
+    "creditValue": 140
+  },
+  {
+    "id": "P28",
+    "tile": 28,
+    "name": "Terrace Cinema",
+    "kind": "business",
+    "district": "summit",
+    "price": 295,
+    "baseRent": 35,
+    "upgradeCost": 200,
+    "stageRent": [
+      35,
+      70,
+      140,
+      245
+    ],
+    "creditValue": 147
+  },
+  {
+    "id": "P29",
+    "tile": 29,
+    "name": "Summit Observatory",
+    "kind": "business",
+    "district": "summit",
+    "price": 310,
+    "baseRent": 37,
+    "upgradeCost": 200,
+    "stageRent": [
+      37,
+      74,
+      148,
+      259
+    ],
+    "creditValue": 155
+  }
+]
