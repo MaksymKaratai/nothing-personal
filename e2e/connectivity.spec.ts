@@ -133,9 +133,9 @@ async function holdNextStats(page: Page): Promise<void> {
 	});
 }
 
-test("exchanges ordered WebRTC updates across contexts, survives signaling loss and reconnects", async ({
-	browser,
-}) => {
+test("exchanges ordered WebRTC updates across contexts, survives signaling loss and reconnects", {
+	tag: "@webrtc",
+}, async ({ browser }) => {
 	const fixture = new SignalingFixture();
 	const hostContext = await browser.newContext();
 	const guestContext = await browser.newContext();
@@ -247,9 +247,9 @@ test("exchanges ordered WebRTC updates across contexts, survives signaling loss 
 	}
 });
 
-test("grows the authenticated mesh to 15 links and exchanges updates after the creator leaves", async ({
-	browser,
-}) => {
+test("grows the authenticated mesh to 15 links and exchanges updates after the creator leaves", {
+	tag: "@webrtc",
+}, async ({ browser }) => {
 	const fixture = new SignalingFixture();
 	const contexts: BrowserContext[] = [];
 	try {
@@ -349,9 +349,9 @@ test("grows the authenticated mesh to 15 links and exchanges updates after the c
 	}
 });
 
-test("repairs a failed ICE link and redials until an absent guest returns", async ({
-	browser,
-}) => {
+test("repairs a failed ICE link and redials until an absent guest returns", {
+	tag: "@webrtc",
+}, async ({ browser }) => {
 	test.setTimeout(45_000);
 	const fixture = new SignalingFixture();
 	const contexts: BrowserContext[] = [];
@@ -473,9 +473,9 @@ test("repairs a failed ICE link and redials until an absent guest returns", asyn
 	}
 });
 
-test("waits for both directories and scopes measurements to their link", async ({
-	browser,
-}) => {
+test("waits for both directories and scopes measurements to their link", {
+	tag: "@webrtc",
+}, async ({ browser }) => {
 	const fixture = new SignalingFixture();
 	const contexts = await Promise.all([
 		browser.newContext(),
@@ -623,9 +623,9 @@ test("waits for both directories and scopes measurements to their link", async (
 	}
 });
 
-test("passes synthetic relay-only ICE settings without saving credentials", async ({
-	browser,
-}) => {
+test("passes synthetic relay-only ICE settings without saving credentials", {
+	tag: "@webrtc",
+}, async ({ browser }) => {
 	const fixture = new SignalingFixture();
 	const hostContext = await browser.newContext();
 	const guestContext = await browser.newContext();

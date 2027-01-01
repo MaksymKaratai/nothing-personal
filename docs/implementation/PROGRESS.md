@@ -26,3 +26,5 @@ A dash means unassigned or no evidence yet. Review details stay outside reviewer
 GitHub Actions run 53151216476 passed Unit 02. The runner flagged pnpm/action-setup@v4 for an old internal Node runtime. Review the action pin before release. Application Node stays at 26.15.1.
 
 03 reviews r03a, r03b (findings received before usage interruption), r03c, Sol high. Fixed stale acknowledgments and offline reconnect tests, guest return without creator, persistent redial and ICE failure simulation. Final changes after review three cover mutual directory admission, expiring diagnostic routing cache, link-scoped measurements and synthetic relay configuration. No fourth review. In-place ICE restart unavailable in this adapter. Rebuild the link and verify new candidates. Independent network evidence remains a condition of online promotion.
+
+PR #5 run 53187485893 failed five Linux WebKit RTC cases. CI now requires full macOS WebKit and Ubuntu Chromium suites plus Linux WebKit with a secure-context capability check. All 16 cases reran locally. This CI change followed review three.
