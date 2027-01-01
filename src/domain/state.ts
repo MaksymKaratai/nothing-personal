@@ -41,6 +41,8 @@ export type DeckState = Readonly<{
 export type Phase =
 	| "inspection"
 	| "initialManagement"
+	| "arrival"
+	| "permitArrival"
 	| "purchase"
 	| "auction"
 	| "debt"
@@ -58,6 +60,16 @@ export type Obligation = Readonly<{
 	amount: number;
 	continuation: Continuation;
 }>;
+
+type PermitArrival = Readonly<{
+	seat: SeatId;
+	permit: string;
+	tile: number;
+	roll: number;
+}>;
+
+export type PendingPermit = PermitArrival &
+	(Readonly<{ kind: "purchase" }> | Readonly<{ kind: "rent"; owner: SeatId }>);
 
 export type TradeSide = Readonly<{
 	seat: SeatId;
@@ -95,7 +107,7 @@ export type GameState = Readonly<{
 	roll: number | null;
 	visitedEvents: readonly number[];
 	decks: Readonly<Record<DeckId, DeckState>>;
-	pendingPermit: string | null;
+	pendingPermit: PendingPermit | null;
 	obligation: Obligation | null;
 	offer: Offer | null;
 	bidReservation: Bid | null;

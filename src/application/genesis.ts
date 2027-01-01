@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { content, contentDigest, settingsSchema, versions } from "../content";
-import type { InitialGame } from "../domain/state";
+import { isPermutation } from "../domain/decks";
+import type { InitialGame, Seat } from "../domain/state";
 
 const identity = z.string().min(1);
 const seatSchema = z
@@ -49,6 +50,14 @@ export type GenesisInput = InitialGame &
 		committedAtUtcMs: number;
 	}>;
 
+export type LobbySetup = Omit<
+	GenesisInput,
+	"seats" | "turnOrder" | "deckOrder"
+> &
+	Readonly<{ seats: readonly (Seat & Readonly<{ ready: boolean }>)[] }>;
+
+export type GenesisOrder = Pick<GenesisInput, "turnOrder" | "deckOrder">;
+
 export type Genesis = GenesisInput &
 	Readonly<{
 		compatibility: Readonly<z.infer<typeof genesisSchema>["compatibility"]>;
@@ -67,11 +76,7 @@ function requirePermutation(
 	expected: readonly string[],
 	label: string,
 ) {
-	if (
-		actual.length !== expected.length ||
-		new Set(actual).size !== actual.length ||
-		expected.some((value) => !actual.includes(value))
-	) {
+	if (!isPermutation(actual, expected)) {
 		throw new Error(
 			`Genesis ${label} must contain each expected ID exactly once`,
 		);
@@ -121,8 +126,22 @@ function parseGenesis(
 }
 
 export async function createGenesis(input: GenesisInput): Promise<Genesis> {
+	const snapshot = structuredClone(input);
 	const compatibility = await localCompatibility();
-	return parseGenesis({ ...input, compatibility }, compatibility);
+	return parseGenesis({ ...snapshot, compatibility }, compatibility);
+}
+
+export async function startGame(
+	setup: LobbySetup,
+	order: GenesisOrder,
+): Promise<Genesis> {
+	const seats = setup.seats.map(({ ready, ...seat }) => {
+		if (ready !== true) {
+			throw new Error("All seated players must be ready to start");
+		}
+		return seat;
+	});
+	return createGenesis({ ...setup, ...order, seats });
 }
 
 export async function validateGenesis(value: unknown): Promise<Genesis> {
