@@ -9,7 +9,7 @@ A dash means unassigned or no evidence yet. Review details stay outside reviewer
 |---|---|---|---|---|---|---|
 |01 Baseline|–|COMPLETE|medium|pr/01-baseline · #1 merged 88e1995|3|Both hashes match. Design checker passed including 600 reference cases. Frozen install passed, no declared dependencies to audit. 18 regression IDs. 60 − 48 = 12 seconds restored after 120-second pause. Documentation only, app checks inapplicable.|
 |02 Foundation|01|COMPLETE|medium, high contracts|pr/02-foundation · #2 merged b2e10e3|3|Validated content and adapters, React landing and CI. 125 signatures, design, lint, typecheck, 60 unit + 1 policy, 11 integration, clean build and 4 browser smoke checks passed. Next 03 and 04.|
-|03 Connectivity|02|IN_PROGRESS|high|pr/03-connectivity|0|Live independent networks and relay credentials pending.|
+|03 Connectivity|02|IMPLEMENTED_PENDING_EXTERNAL_VALIDATION|high|pr/03-connectivity|3|PeerJS full mesh and dev diagnostics. 131 signatures, design, lint, typecheck, 736 unit + policy, 14 integration, build, 16 browser checks passed. Independent networks, hosted signaling and TURN trials pending. See docs/connectivity.md.|
 |04 Turns|02|COMPLETE|high|pr/04-turns|1|All 600 paths and 20 cards, exhaustion and saved pending purchase. Full gate passed 731 unit + policy, 14 integration, 4 browser. r04a clean. Next economy.|
 |05 Economy|04|NOT_STARTED|–|–|0|Exercise legal actions and settlement.|
 |06 Table|05|NOT_STARTED|–|–|0|Complete local keyboard game and inspect screenshots.|
@@ -24,3 +24,5 @@ A dash means unassigned or no evidence yet. Review details stay outside reviewer
 02 reviews r02start, r02b, r02c (Sol high). One earlier launch failed before inspection. No critical or deferred findings. Fixed IndexedDB round trip, append retry randomness, tile validation, SVG parsing and exact copy, incompatible genesis diagnostics. District size and nested trace fields were fixed and regression-tested after the third review without a fourth. Room actions remain disabled until the table and network units.
 
 GitHub Actions run 53151216476 passed Unit 02. The runner flagged pnpm/action-setup@v4 for an old internal Node runtime. Review the action pin before release. Application Node stays at 26.15.1.
+
+03 reviews r03a, r03b (findings received before usage interruption), r03c, Sol high. Fixed stale acknowledgments and offline reconnect tests, guest return without creator, persistent redial and ICE failure simulation. Final changes after review three cover mutual directory admission, expiring diagnostic routing cache, link-scoped measurements and synthetic relay configuration. No fourth review. In-place ICE restart unavailable in this adapter. Rebuild the link and verify new candidates. Independent network evidence remains a condition of online promotion.
