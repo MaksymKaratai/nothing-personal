@@ -24,6 +24,7 @@ export type RejectionReason =
 	| "wrongRoom"
 	| "wrongActor"
 	| "intentIdConflict"
+	| "sessionClosed"
 	| "staleRevision"
 	| "invalidOutcome"
 	| "illegalAction";
@@ -38,6 +39,13 @@ export type LegalAction<A extends Action> = Readonly<{
 	disabledReason: string | null;
 }>;
 
+export type ActionTimer<A extends Action> = Readonly<{
+	actor: SeatId;
+	generation: number;
+	durationMs: number;
+	expiration: A;
+}>;
+
 export interface GameRules<A extends Action, E extends GameEvent> {
 	parseAction(value: unknown): A | null;
 	decide(
@@ -47,4 +55,8 @@ export interface GameRules<A extends Action, E extends GameEvent> {
 	): Decision<E>;
 	apply(state: GameState, event: E): GameState;
 	legalActions(state: GameState, viewer: SeatId): readonly LegalAction<A>[];
+	timer?: Readonly<{
+		forState(state: GameState): ActionTimer<A> | null;
+		isExpiration(action: A): boolean;
+	}>;
 }

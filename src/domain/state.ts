@@ -54,9 +54,12 @@ export type Continuation = Readonly<{
 	discardCard: DeckId | null;
 }>;
 
+export type CreditAccount =
+	Readonly<{ kind: "bank" }> | Readonly<{ kind: "player"; seat: SeatId }>;
+
 export type Obligation = Readonly<{
 	payer: SeatId;
-	creditor: { kind: "bank" } | { kind: "player"; seat: SeatId };
+	creditor: CreditAccount;
 	amount: number;
 	continuation: Continuation;
 }>;
@@ -78,6 +81,8 @@ export type TradeSide = Readonly<{
 }>;
 
 export type Offer = Readonly<{
+	id: string;
+	revision: number;
 	initiator: SeatId;
 	from: TradeSide;
 	to: TradeSide;
@@ -91,6 +96,9 @@ export type MatchResult = Readonly<{
 		seat: SeatId;
 		rank: number;
 		netWorth: number;
+		cash: number;
+		activeBusinesses: number;
+		eliminated: boolean;
 	}>[];
 }>;
 
@@ -100,6 +108,7 @@ export type GameState = Readonly<{
 	settings: Readonly<Settings>;
 	turnOrder: readonly SeatId[];
 	players: readonly PlayerState[];
+	bankFlow: number;
 	permits: readonly PermitState[];
 	round: number;
 	activeSeat: SeatId;
@@ -133,6 +142,7 @@ export function initialState(genesis: InitialGame): GameState {
 			inspectionHold: false,
 			eliminated: false,
 		})),
+		bankFlow: 0,
 		permits: content.permits.map(({ id }) => ({
 			id,
 			owner: null,
