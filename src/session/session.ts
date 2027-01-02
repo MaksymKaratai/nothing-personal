@@ -86,6 +86,7 @@ export class GameSession<A extends Action, E extends GameEvent> {
 	#closedAtMs: number | null = null;
 	#proposals = new Map<string, Proposal<A, E>>();
 	#pending = Promise.resolve();
+	#listeners = new Set<(entry: Entry<A, E>) => void>();
 
 	private constructor(
 		private readonly options: SessionOptions<A, E>,
@@ -125,6 +126,11 @@ export class GameSession<A extends Action, E extends GameEvent> {
 
 	projection(viewer: SeatId): GameProjection<A> {
 		return project(this.options.rules, this.#committed.game, viewer);
+	}
+
+	subscribe(listener: (entry: Entry<A, E>) => void): () => void {
+		this.#listeners.add(listener);
+		return () => this.#listeners.delete(listener);
 	}
 
 	timerRemainingMs(): number | null {
@@ -350,6 +356,11 @@ export class GameSession<A extends Action, E extends GameEvent> {
 		this.#receipts.set(intentKey(intent), entry);
 		this.#proposals.clear();
 		this.#syncTimer();
+		for (const listener of this.#listeners) {
+			queueMicrotask(() => {
+				if (this.#listeners.has(listener)) listener(structuredClone(entry));
+			});
+		}
 		return structuredClone(entry);
 	}
 }

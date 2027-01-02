@@ -104,7 +104,12 @@ export function parseAuctionAction(value: unknown): AuctionAction | null {
 	}
 }
 
-function unownedArrival(state: GameState) {
+type AcquisitionState = Pick<
+	GameState,
+	"phase" | "activeSeat" | "players" | "permits" | "pendingPermit"
+>;
+
+function unownedArrival(state: AcquisitionState) {
 	const pending = state.pendingPermit;
 	if (pending?.kind !== "purchase" || pending.seat !== state.activeSeat)
 		return null;
@@ -113,7 +118,7 @@ function unownedArrival(state: GameState) {
 }
 
 export function quotePurchase(
-	state: GameState,
+	state: AcquisitionState,
 	gameContent: AuctionContent = content,
 ) {
 	if (state.phase !== "purchase") return null;
@@ -144,7 +149,7 @@ export function resolvePurchaseArrival(
 }
 
 export function quoteBid(
-	state: GameState,
+	state: AcquisitionState & Pick<GameState, "bidReservation">,
 	seat: SeatId,
 	gameContent: AuctionContent = content,
 ) {

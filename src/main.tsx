@@ -1,23 +1,21 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { content } from "./content";
-import { Landing } from "./ui/Landing";
+import type { GameAction, TableEvent } from "./application/table";
+import { LocalTable } from "./session/local-table";
+import { MemoryGameStore } from "./storage/memory";
+import { App } from "./ui/App";
 
 const container = document.getElementById("root");
 if (!container) throw new Error("The application root is missing.");
 
-const { title, tagline, mapName, minPlayers, maxPlayers, tiles } =
-	content.config;
-
 createRoot(container).render(
 	<StrictMode>
-		<Landing
-			title={title}
-			tagline={tagline}
-			mapName={mapName}
-			minPlayers={minPlayers}
-			maxPlayers={maxPlayers}
-			tiles={tiles}
+		<App
+			openTable={(setup) =>
+				LocalTable.open(setup, {
+					store: new MemoryGameStore<GameAction, TableEvent>(),
+				})
+			}
 		/>
 	</StrictMode>,
 );

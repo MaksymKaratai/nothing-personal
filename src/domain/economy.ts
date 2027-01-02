@@ -10,12 +10,9 @@ export function playerAccount(seat: SeatId): CreditAccount {
 	return { kind: "player", seat };
 }
 
-export function transferCredits(
-	state: GameState,
-	from: CreditAccount,
-	to: CreditAccount,
-	amount: number,
-): GameState {
+export function transferCredits<
+	State extends Pick<GameState, "players" | "bankFlow">,
+>(state: State, from: CreditAccount, to: CreditAccount, amount: number): State {
 	if (amount === 0) return state;
 	return {
 		...state,
@@ -51,7 +48,7 @@ export function permitDetails(
 }
 
 export function portfolio(
-	state: GameState,
+	state: Pick<GameState, "permits">,
 	seat: SeatId,
 	gameContent: EconomyContent = content,
 ) {
@@ -97,7 +94,7 @@ export function redemptionCost(
 }
 
 export function quoteRent(
-	state: GameState,
+	state: Pick<GameState, "permits">,
 	permitId: string,
 	visitor: SeatId,
 	roll: number,
@@ -187,7 +184,15 @@ export function isManagementPhase(phase: GameState["phase"]): boolean {
 }
 
 export function quoteManagement(
-	state: GameState,
+	state: Pick<
+		GameState,
+		"players" | "activeSeat" | "offer" | "phase" | "permits"
+	> & {
+		readonly obligation: Pick<
+			NonNullable<GameState["obligation"]>,
+			"payer"
+		> | null;
+	},
 	seat: SeatId,
 	action: ManagementAction,
 	gameContent: EconomyContent = content,

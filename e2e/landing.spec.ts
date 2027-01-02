@@ -23,12 +23,14 @@ for (const width of [1280, 320]) {
 		).toBeVisible();
 		await expect(
 			page.getByRole("button", { name: "Create game" }),
-		).toBeDisabled();
+		).toBeEnabled();
 		await expect(
 			page.getByRole("button", { name: "Join game" }),
 		).toBeDisabled();
 		await expect(
-			page.getByText("Private rooms are still in development."),
+			page.getByText(
+				"Create a pass-and-play game on this device. Online joining is still in development.",
+			),
 		).toBeVisible();
 
 		const board = page.getByRole("img", { name: /Metro Market game board/ });
