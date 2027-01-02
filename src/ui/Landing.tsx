@@ -8,6 +8,7 @@ type LandingProps = {
 	minPlayers: number;
 	maxPlayers: number;
 	tiles: number;
+	onCreate: () => void;
 };
 
 export function Landing({
@@ -17,6 +18,7 @@ export function Landing({
 	minPlayers,
 	maxPlayers,
 	tiles,
+	onCreate,
 }: LandingProps) {
 	return (
 		<main className="landing">
@@ -34,7 +36,7 @@ export function Landing({
 					<h1>{title}</h1>
 					<p className="tagline">{tagline}</p>
 					<div className="actions">
-						<button type="button" disabled aria-describedby="room-status">
+						<button type="button" onClick={onCreate}>
 							Create game
 						</button>
 						<button type="button" disabled aria-describedby="room-status">
@@ -42,7 +44,8 @@ export function Landing({
 						</button>
 					</div>
 					<p className="room-status" id="room-status">
-						Private rooms are still in development.
+						Create a pass-and-play game on this device. Online joining is still
+						in development.
 					</p>
 				</div>
 			</div>

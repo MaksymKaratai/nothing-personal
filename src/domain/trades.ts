@@ -156,7 +156,12 @@ function canTransfer(permit: PermitState, seat: SeatId): boolean {
 	return permit.owner === seat && permit.stage === 0 && !permit.pledged;
 }
 
-function tradeError(state: GameState, { from, to }: OfferTerms): string | null {
+type TradeState = Pick<GameState, "players" | "permits" | "bankFlow" | "offer">;
+
+function tradeError(
+	state: TradeState,
+	{ from, to }: OfferTerms,
+): string | null {
 	if (from.seat === to.seat) return "Choose a different player";
 	const uniquePermits = new Set([...from.permits, ...to.permits]);
 	if (uniquePermits.size !== from.permits.length + to.permits.length)
@@ -181,7 +186,10 @@ function tradeError(state: GameState, { from, to }: OfferTerms): string | null {
 	return null;
 }
 
-function exchange(state: GameState, { from, to }: OfferTerms): GameState {
+function exchange<State extends TradeState>(
+	state: State,
+	{ from, to }: OfferTerms,
+): State {
 	const net = from.credits - to.credits;
 	const fromAccount = playerAccount(from.seat);
 	const toAccount = playerAccount(to.seat);
@@ -214,7 +222,7 @@ export type TradePreview =
 	| Readonly<{ valid: true; from: TradePreviewSide; to: TradePreviewSide }>;
 
 export function previewTrade(
-	state: GameState,
+	state: TradeState,
 	terms: OfferTerms,
 	gameContent: EconomyContent = content,
 ): TradePreview {

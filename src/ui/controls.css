@@ -1,0 +1,385 @@
+.np-controls {
+	--ctl-ink: #163b3e;
+	--ctl-muted: #435957;
+	--ctl-paper: #fcf8e9;
+	--ctl-line: #b7b09a;
+	--ctl-accent: #f3c772;
+	--ctl-danger: #862e2b;
+	display: grid;
+	align-content: start;
+	gap: 0.75rem;
+	min-inline-size: 0;
+	color: var(--ctl-ink);
+	overflow-wrap: anywhere;
+	container-type: inline-size;
+}
+
+.np-ctl-panel h3,
+.np-ctl-panel h4,
+.np-ctl-panel p,
+.np-ctl-panel dl {
+	margin: 0;
+}
+
+.np-ctl-panel h3,
+.np-ctl-dialog h4 {
+	font-family: Georgia, "Times New Roman", serif;
+	line-height: 1.12;
+}
+
+.np-ctl-title {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	margin: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.np-ctl-panel {
+	display: grid;
+	gap: 0.65rem;
+	min-inline-size: 0;
+	border: 1px solid var(--ctl-line);
+	border-radius: 0.4rem;
+	padding: 1rem;
+	background: var(--ctl-paper);
+}
+
+.np-ctl-panel h3 {
+	font-size: 1.25rem;
+}
+
+.np-ctl-panel h4 {
+	font-size: 0.96rem;
+	line-height: 1.3;
+}
+
+.np-ctl-panel p,
+.np-ctl-panel small {
+	color: var(--ctl-muted);
+	line-height: 1.4;
+}
+
+.np-ctl-urgent {
+	border-top: 0.25rem solid #9f691f;
+}
+
+.np-ctl-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.np-ctl-actions > p {
+	flex: 1 1 10rem;
+}
+
+.np-controls button,
+.np-controls input,
+.np-controls select {
+	min-block-size: 2.75rem;
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	font: inherit;
+	color: inherit;
+}
+
+.np-controls button,
+.np-controls input:not([type="checkbox"]),
+.np-controls select {
+	border: 1px solid #6e8177;
+	border-radius: 0.25rem;
+	padding: 0.5rem 0.7rem;
+	background: #fffdf4;
+}
+
+.np-controls button {
+	text-align: start;
+	font-weight: 700;
+	font-size: 0.875rem;
+	line-height: 1.22;
+	cursor: pointer;
+}
+
+.np-controls button:disabled,
+.np-controls input:disabled,
+.np-controls select:disabled {
+	background: #e4dfd1;
+	color: #514e44;
+	border-color: #aca797;
+	cursor: not-allowed;
+}
+
+.np-controls button:not(:disabled):hover {
+	background: #ede5cb;
+}
+
+.np-controls button.np-ctl-primary:not(:disabled) {
+	border-color: #164346;
+	background: #164346;
+	color: #fff9e8;
+}
+
+.np-controls button.np-ctl-primary:not(:disabled):hover {
+	background: #24585a;
+}
+
+.np-controls button.np-ctl-danger:not(:disabled) {
+	border-color: var(--ctl-danger);
+	color: var(--ctl-danger);
+}
+
+.np-controls :is(button, input, select, h4):focus-visible,
+.np-ctl-title:focus-visible + .np-ctl-panel {
+	outline: 3px solid #8a5610;
+	outline-offset: 2px;
+}
+
+.np-ctl-figures {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+	gap: 0.25rem 0.75rem;
+	align-items: baseline;
+	font-size: 0.875rem;
+}
+
+.np-ctl-figures dt {
+	color: var(--ctl-muted);
+}
+
+.np-ctl-figures dd {
+	margin: 0;
+	text-align: end;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.np-ctl-shortfall {
+	color: var(--ctl-danger);
+}
+
+.np-ctl-asset-prompt {
+	display: grid;
+	grid-template-columns: 3.25rem minmax(0, 1fr);
+	gap: 0.75rem;
+	align-items: start;
+}
+
+.np-ctl-asset-prompt > img {
+	display: block;
+	inline-size: 100%;
+}
+
+.np-ctl-asset-prompt h4 {
+	margin-block-end: 0.35rem;
+}
+
+.np-ctl-bid-form,
+.np-ctl-trade-editor,
+.np-ctl-preview {
+	display: grid;
+	gap: 0.625rem;
+	min-inline-size: 0;
+	margin: 0;
+}
+
+.np-ctl-bid-input {
+	display: flex;
+	align-items: end;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.np-ctl-bid-input label {
+	flex: 1 1 7rem;
+}
+
+.np-ctl-bid-input label,
+.np-ctl-recipient,
+.np-ctl-trade-cash {
+	display: grid;
+	gap: 0.25rem;
+	font-weight: 700;
+	font-size: 0.875rem;
+}
+
+.np-controls input[aria-invalid="true"] {
+	border-color: var(--ctl-danger);
+}
+
+.np-ctl-bids,
+.np-ctl-holdings,
+.np-ctl-trade-permits {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.np-ctl-bids li {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.5rem;
+	border-bottom: 1px solid var(--ctl-line);
+	padding: 0.35rem 0;
+	font-size: 0.875rem;
+}
+
+.np-ctl-holdings {
+	display: grid;
+	gap: 0.5rem;
+}
+
+.np-ctl-holdings > li {
+	min-inline-size: 0;
+	border: 1px solid var(--ctl-line);
+	border-radius: 0.3rem;
+	background: #fffdf5;
+}
+
+.np-ctl-holdings > li.np-ctl-selected {
+	border-color: #926118;
+	box-shadow: inset 0.25rem 0 0 var(--ctl-accent);
+}
+
+.np-controls button.np-ctl-holding-link {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	inline-size: 100%;
+	padding-inline: 0.55rem;
+	border: 0;
+	background: transparent;
+}
+
+.np-ctl-holding-link img,
+.np-ctl-trade-permits img {
+	inline-size: 1.6rem;
+	block-size: 1.6rem;
+	flex: 0 0 auto;
+}
+
+.np-ctl-holding-link small {
+	display: block;
+	font-weight: 500;
+}
+
+.np-ctl-asset-actions {
+	padding: 0 0.5rem 0.5rem;
+}
+
+.np-ctl-dialog {
+	inline-size: min(27rem, calc(100% - 2rem));
+	box-sizing: border-box;
+	border: 2px solid var(--ctl-ink);
+	border-radius: 0.4rem;
+	padding: 1.25rem;
+	background: var(--ctl-paper);
+	color: var(--ctl-ink);
+}
+
+.np-ctl-dialog::backdrop {
+	background: #0c2b31b0;
+}
+
+.np-ctl-dialog h4 {
+	font-size: 1.4rem;
+}
+
+.np-ctl-dialog p {
+	margin-block: 0.6rem 1rem;
+}
+
+.np-ctl-trade-editor {
+	padding-block-start: 0.7rem;
+	border-block-start: 1px solid var(--ctl-line);
+}
+
+.np-ctl-trade-sides {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 0.5rem;
+}
+
+.np-ctl-trade-side {
+	display: grid;
+	align-content: start;
+	gap: 0.4rem;
+	min-inline-size: 0;
+	margin: 0;
+	border: 1px solid var(--ctl-line);
+	border-radius: 0.3rem;
+	padding: 0.65rem;
+	background: #f4efdd;
+}
+
+.np-ctl-trade-side legend {
+	max-inline-size: 100%;
+	padding-inline: 0.25rem;
+	font-size: 0.875rem;
+	font-weight: 750;
+}
+
+.np-ctl-trade-read p,
+.np-ctl-trade-side p {
+	font-size: 0.875rem;
+}
+
+.np-ctl-trade-permits li,
+.np-ctl-trade-permits label {
+	display: flex;
+	align-items: center;
+	min-inline-size: 0;
+	gap: 0.35rem;
+	font-size: 0.875rem;
+}
+
+.np-ctl-trade-permits li + li {
+	border-block-start: 1px solid var(--ctl-line);
+}
+
+.np-ctl-trade-permits label {
+	min-block-size: 2.75rem;
+	inline-size: 100%;
+	cursor: pointer;
+}
+
+.np-controls input[type="checkbox"] {
+	min-block-size: 1.1rem;
+	inline-size: 1.1rem;
+	flex: 0 0 auto;
+	margin: 0;
+	accent-color: #164346;
+}
+
+.np-ctl-preview {
+	border-inline-start: 0.25rem solid #b58034;
+	padding: 0.65rem;
+	background: #ede9d8;
+}
+
+.np-ctl-preview .np-ctl-figures {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0 0.35rem;
+}
+
+.np-ctl-preview .np-ctl-figures dd {
+	margin-block-end: 0.25rem;
+	text-align: start;
+}
+
+.np-ctl-trade-status {
+	font-size: 0.875rem;
+}
+
+@container (max-width: 18rem) {
+	.np-ctl-trade-sides {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.np-ctl-panel {
+		padding: 0.75rem;
+	}
+}

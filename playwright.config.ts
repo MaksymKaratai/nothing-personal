@@ -7,6 +7,8 @@ const baseURL = `${origin}/nothing-personal/`;
 
 export default defineConfig({
 	testDir: "./e2e",
+	// A single mesh case already runs six browser contexts and 15 RTC links.
+	workers: 2,
 	forbidOnly: Boolean(process.env.CI),
 	use: { baseURL },
 	projects: [
@@ -20,7 +22,7 @@ export default defineConfig({
 		},
 		{
 			command: `pnpm exec vite --host 127.0.0.1 --port ${diagnosticsPort} --strictPort`,
-			url: `http://127.0.0.1:${diagnosticsPort}/nothing-personal/diagnostics/connectivity.html`,
+			url: `http://127.0.0.1:${diagnosticsPort}/nothing-personal/`,
 		},
 	],
 });
