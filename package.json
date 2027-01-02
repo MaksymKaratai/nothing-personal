@@ -13,7 +13,7 @@
     "dev": "vite",
     "lint": "biome lint . && node scripts/check-boundaries.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run && node --test scripts/signature-policy.spec.mjs",
+    "test": "vitest run && node --test scripts/signature-policy.spec.mjs scripts/management/np.test.mjs",
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "test:e2e": "playwright test",
     "build": "node scripts/check-content.ts && vite build"
