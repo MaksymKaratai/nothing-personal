@@ -4,6 +4,7 @@ import {
 	startGame,
 } from "../application/genesis";
 import { content } from "../content";
+import { type GameAction, isTurnAction } from "../domain/game";
 import type { Outcome } from "../domain/rules";
 import { type TurnAction, turnRules } from "../domain/turn";
 import { type ReadByte, rollD20, shuffle } from "./random";
@@ -54,6 +55,20 @@ export function createTurnOutcomeSource(
 				step = plan.next(outcome);
 			}
 			return outcomes;
+		},
+	};
+}
+
+export function createGameOutcomeSource(
+	readByte?: ReadByte,
+): OutcomeSource<GameAction> {
+	const turns = createTurnOutcomeSource(readByte);
+	return {
+		supply(state, intent) {
+			const { action } = intent;
+			return !state.offer && isTurnAction(action)
+				? turns.supply(state, { ...intent, action })
+				: [];
 		},
 	};
 }

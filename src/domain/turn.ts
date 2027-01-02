@@ -1,5 +1,6 @@
 import { type Content, content, type Effect, type Tile } from "../content";
 import { applyDeckEvent, type DeckEvent, isPermutation } from "./decks";
+import { applyBankCredit } from "./economy";
 import {
 	advanceToHub,
 	isD20,
@@ -182,9 +183,7 @@ export function applyTurnEvent(state: GameState, event: TurnEvent): GameState {
 		case "moved":
 			return updatePlayer(state, event.seat, { position: event.destination });
 		case "creditsChanged":
-			return updatePlayer(state, event.seat, {
-				cash: playerAt(state, event.seat).cash + event.amount,
-			});
+			return applyBankCredit(state, event.seat, event.amount);
 		case "inspectionHeld":
 			return updatePlayer(state, event.seat, { inspectionHold: true });
 		case "inspectionCleared":
@@ -217,7 +216,12 @@ export function applyTurnEvent(state: GameState, event: TurnEvent): GameState {
 				pendingPermit: event.pending,
 			};
 		case "obligationOpened":
-			return { ...state, phase: "debt", obligation: event.obligation };
+			return {
+				...state,
+				phase: "debt",
+				pendingPermit: null,
+				obligation: event.obligation,
+			};
 		case "turnStarted":
 			return {
 				...state,

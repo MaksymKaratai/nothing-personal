@@ -10,8 +10,8 @@ A dash means unassigned or no evidence yet. Review details stay outside reviewer
 |01 Baseline|–|COMPLETE|medium|pr/01-baseline · #1 merged 88e1995|3|Both hashes match. Design checker passed including 600 reference cases. Frozen install passed, no declared dependencies to audit. 18 regression IDs. 60 − 48 = 12 seconds restored after 120-second pause. Documentation only, app checks inapplicable.|
 |02 Foundation|01|COMPLETE|medium, high contracts|pr/02-foundation · #2 merged b2e10e3|3|Validated content and adapters, React landing and CI. 125 signatures, design, lint, typecheck, 60 unit + 1 policy, 11 integration, clean build and 4 browser smoke checks passed. Next 03 and 04.|
 |03 Connectivity|02|IN_PROGRESS|high|pr/03-connectivity|0|Live independent networks and relay credentials pending.|
-|04 Turns|02|COMPLETE|high|pr/04-turns|1|All 600 paths and 20 cards, exhaustion and saved pending purchase. Full gate passed 731 unit + policy, 14 integration, 4 browser. r04a clean. Next economy.|
-|05 Economy|04|NOT_STARTED|–|–|0|Exercise legal actions and settlement.|
+|04 Turns|02|COMPLETE|high|pr/04-turns · #3 merged c9ed980|1|All 600 paths and 20 cards, exhaustion and saved pending purchase. Full gate passed 731 unit + policy, 14 integration, 4 browser. r04a clean. Next economy.|
+|05 Economy|04|COMPLETE|high|pr/05-economy|3|Rent, auctions, trade, credit, bankruptcy and scoring. Full local gate 758 unit + policy, 26 integration, 4 browser passed. Next local table.|
 |06 Table|05|NOT_STARTED|–|–|0|Complete local keyboard game and inspect screenshots.|
 |07 Online|03,06|NOT_STARTED|–|–|0|Internal build only. Pages checks require publishing authorization.|
 |08 Recovery|07|NOT_STARTED|–|–|0|Crash and expiry tests.|
@@ -24,3 +24,5 @@ A dash means unassigned or no evidence yet. Review details stay outside reviewer
 02 reviews r02start, r02b, r02c (Sol high). One earlier launch failed before inspection. No critical or deferred findings. Fixed IndexedDB round trip, append retry randomness, tile validation, SVG parsing and exact copy, incompatible genesis diagnostics. District size and nested trace fields were fixed and regression-tested after the third review without a fourth. Room actions remain disabled until the table and network units.
 
 GitHub Actions run 53151216476 passed Unit 02. The runner flagged pnpm/action-setup@v4 for an old internal Node runtime. Review the action pin before release. Application Node stays at 26.15.1.
+
+05 reviews r05a, r05b, r05c. Delayed writes now drain at close. New or retried actions cannot yield between final deadline check and write. Regressions pass, third review clean. No deferred findings.
