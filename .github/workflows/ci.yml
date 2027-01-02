@@ -48,15 +48,6 @@ jobs:
       - run: pnpm run test:integration
       - run: pnpm run build
       - run: pnpm exec playwright install --with-deps chromium webkit
-      - run: pnpm run test:e2e --project=chromium
-      - name: Check Linux WebKit capabilities and run applicable tests
-        run: |
-          if node scripts/webkit-rtc.mjs; then
-            pnpm run test:e2e --project=webkit
-          else
-            code=$?
-            if [ "$code" -ne 42 ]; then exit "$code"; fi
-            pnpm run test:e2e --project=webkit --grep-invert '@webrtc'
-          fi
+      - run: pnpm run test:e2e
       - name: Require complete macOS WebKit suite
         run: test "${{ needs.webkit.result }}" = success

@@ -1,3 +1,4 @@
+import { createSocket } from "node:dgram";
 import {
 	type BrowserContext,
 	expect,
@@ -21,6 +22,38 @@ declare global {
 	}
 }
 
+// Minimal IPv4 STUN binding fixture for isolated browsers. Some WebKit
+// environments withhold host candidates. Never relay traffic or log addresses.
+const stun = createSocket("udp4");
+test.beforeAll(async () => {
+	stun.on("message", (request, remote) => {
+		if (
+			request.length < 20 ||
+			request.readUInt16BE() !== 1 ||
+			request.readUInt32BE(4) !== 0x2112a442 ||
+			remote.address !== "127.0.0.1"
+		)
+			return;
+		const reply = Buffer.alloc(32);
+		reply.writeUInt16BE(0x0101);
+		reply.writeUInt16BE(12, 2);
+		request.copy(reply, 4, 4, 20);
+		reply.writeUInt16BE(0x0020, 20); // XOR-MAPPED-ADDRESS
+		reply.writeUInt16BE(8, 22);
+		reply[25] = 1;
+		reply.writeUInt16BE(remote.port ^ 0x2112, 26);
+		reply.writeUInt32BE(0x7f000001 ^ 0x2112a442, 28);
+		stun.send(reply, remote.port, remote.address);
+	});
+	await new Promise<void>((resolve, reject) => {
+		stun.once("error", reject);
+		stun.bind(0, "127.0.0.1", resolve);
+	});
+});
+test.afterAll(() => {
+	stun.close();
+});
+
 class SignalingFixture {
 	#peers = new Map<string, WebSocketRoute>();
 	offline = false;
@@ -31,14 +64,19 @@ class SignalingFixture {
 	candidateLinks = new Set<string>();
 
 	async install(context: BrowserContext): Promise<void> {
-		await context.addInitScript(() => {
+		await context.addInitScript((port: number) => {
 			const NativePeerConnection = window.RTCPeerConnection;
+			if (!NativePeerConnection) throw new Error("Native WebRTC unavailable");
 			window.diagnosticTestConnections = [];
 			window.diagnosticTestIncoming = [];
 			window.diagnosticTestIce = [];
 			window.RTCPeerConnection = class extends NativePeerConnection {
 				constructor(config?: RTCConfiguration) {
-					super({ ...config, iceServers: [], iceTransportPolicy: "all" });
+					super({
+						...config,
+						iceServers: [{ urls: `stun:127.0.0.1:${port}` }],
+						iceTransportPolicy: "all",
+					});
 					if (config) window.diagnosticTestIce.push(config);
 					window.diagnosticTestConnections.push(this);
 					this.addEventListener("datachannel", ({ channel }) => {
@@ -46,7 +84,7 @@ class SignalingFixture {
 					});
 				}
 			};
-		});
+		}, stun.address().port);
 		await context.routeWebSocket(
 			/^wss:\/\/peer-fixture\.invalid\/peerjs\?/u,
 			(socket) => {
@@ -78,7 +116,8 @@ class SignalingFixture {
 							socket.send(JSON.stringify({ type: "EXPIRE", src: packet.dst }));
 						}
 					}
-					if (target) target.send(JSON.stringify({ ...packet, src: id }));
+					if (!target) return;
+					target.send(JSON.stringify({ ...packet, src: id }));
 				});
 				socket.send(JSON.stringify({ type: "OPEN" }));
 			},
@@ -137,6 +176,7 @@ test("exchanges ordered WebRTC updates across contexts, survives signaling loss 
 	tag: "@webrtc",
 }, async ({ browser }) => {
 	const fixture = new SignalingFixture();
+
 	const hostContext = await browser.newContext();
 	const guestContext = await browser.newContext();
 	const freshContext = await browser.newContext();
@@ -238,6 +278,29 @@ test("exchanges ordered WebRTC updates across contexts, survives signaling loss 
 		await fresh.getByRole("button", { name: "Send next update" }).click();
 		await expect(fresh.locator("#acked")).toHaveText("1");
 		expect(errors).toEqual([]);
+	} catch (error) {
+		console.log("RTC fixture counts", {
+			offers: fixture.offers.length,
+			candidateLinks: fixture.candidateLinks.size,
+		});
+		for (const ctx of [hostContext, guestContext]) {
+			for (const page of ctx.pages()) {
+				console.log(
+					await page
+						.evaluate(() => ({
+							status: document.getElementById("activity")?.textContent,
+							links: window.diagnosticTestConnections?.map((c) => [
+								c.connectionState,
+								c.iceConnectionState,
+								c.iceGatheringState,
+								c.signalingState,
+							]),
+						}))
+						.catch(() => "page unavailable"),
+				);
+			}
+		}
+		throw error;
 	} finally {
 		await Promise.all(
 			[hostContext, guestContext, freshContext].map((context) =>
