@@ -16,5 +16,5 @@
 		"resolveJsonModule": true,
 		"skipLibCheck": true
 	},
-	"include": ["src", "scripts/**/*.ts", "e2e", "*.config.ts"]
+	"include": ["src", "diagnostics", "scripts/**/*.ts", "e2e", "*.config.ts"]
 }

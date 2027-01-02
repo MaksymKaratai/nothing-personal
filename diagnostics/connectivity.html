@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<meta name="referrer" content="no-referrer" />
+		<title>Connectivity diagnostics · Nothing Personal</title>
+		<style>
+			body { margin: 2rem auto; max-width: 48rem; padding: 0 1rem; color: #173d3c; font: 1rem/1.5 system-ui, sans-serif; background: #faf5e6; }
+			label { display: block; margin-block: .5rem; }
+			input, select, button { font: inherit; }
+			input:not([type="checkbox"]) { display: block; box-sizing: border-box; width: 100%; }
+			button { margin: .25rem .25rem .25rem 0; }
+			fieldset, section { margin-block: 1rem; }
+			output { font-variant-numeric: tabular-nums; }
+		</style>
+	</head>
+	<body>
+		<main>
+			<h1>Connectivity diagnostics</h1>
+			<p>Private development test for 2–6 seats. Use one signaling endpoint and ICE mode on all devices.</p>
+			<fieldset id="setup">
+				<legend>Start a diagnostic session</legend>
+				<label>PeerServer HTTPS endpoint <input id="endpoint" type="url" placeholder="https://0.peerjs.com/" autocomplete="off" /></label>
+				<label><input id="relay" type="checkbox" /> Relay-only ICE</label>
+				<div id="relay-options" hidden>
+					<label>TURN URL <input id="turn-url" autocomplete="off" /></label>
+					<label>Temporary TURN username <input id="turn-user" autocomplete="off" /></label>
+					<label>Temporary TURN credential <input id="turn-key" type="password" autocomplete="off" /></label>
+				</div>
+				<button id="host" type="button">Create diagnostic invite</button>
+				<button id="join" type="button" hidden>Join diagnostic session</button>
+			</fieldset>
+			<label id="invite-label" hidden>Private diagnostic invite <input id="invite" readonly autocomplete="off" spellcheck="false" /></label>
+			<p role="status" id="activity">Ready</p>
+			<section id="controls" aria-label="Diagnostic controls" hidden>
+				<p>Signaling <output id="signaling">Offline</output> · Authenticated links <output id="links">0</output></p>
+				<label>Remote seat <select id="remote"></select></label>
+				<button id="send" type="button">Send next update</button>
+				<button id="drop" type="button">Close selected link</button>
+				<button id="reconnect" type="button">Reconnect selected link</button>
+				<button id="stats" type="button">Measure route</button>
+				<button id="pause" type="button">Pause signaling</button>
+				<button id="resume" type="button">Resume signaling</button>
+				<p>Received sequence <output id="received">—</output></p>
+				<p>Acknowledged sequence <output id="acked">—</output></p>
+				<p>First acknowledgment <output id="latency">—</output> · Reconnect <output id="reconnect-time">—</output></p>
+				<p>Selected ICE route <output id="route">—</output> · Candidate gathering <output id="gathering">—</output></p>
+			</section>
+		</main>
+		<script type="module" src="./connectivity.ts"></script>
+	</body>
+</html>

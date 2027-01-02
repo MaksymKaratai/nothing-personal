@@ -29,7 +29,7 @@ const packages = {
 	application: ["zod"],
 	session: ["zod"],
 	storage: [],
-	transport: [],
+	transport: ["peerjs"],
 	ui: ["react"],
 };
 const code = /\.[cm]?[jt]sx?$/u;
